@@ -1,35 +1,33 @@
-﻿# Week 1: System Architecture & Cloud Foundation
+# Week 1: System Architecture & Cloud Foundation
 
 ## 1. Selected AWS Services (Service Study)
-- **Amazon S3**: Lưu trữ tài liệu môn học gốc (`raw-documents/`) và dữ liệu đã tách đoạn/chunk (`processed-chunks/`).
-- **AWS Lambda / Amazon EC2**: Xử lý backend API (nhận câu hỏi, trích xuất văn bản tài liệu, điều phối luồng RAG).
-- **Amazon Bedrock / Embedding & LLM Service**: Tạo vector embedding cho tài liệu và sinh câu trả lời dựa trên ngữ cảnh truy xuất.
-- **Amazon DynamoDB**: Lưu metadata tài liệu, lịch sử phiên chat và trạng thái xử lý file.
-- **Amazon VPC**: Cô lập mạng cho tầng compute và kiểm soát truy cập qua Security Groups.
-- **AWS IAM (`LabRole`)**: Cấp quyền truy cập giữa compute service tới S3, DynamoDB và các dịch vụ AI trong môi trường AWS Academy.
+- **Amazon API Gateway**: Tiep nhan HTTP/REST requests tu client/frontend (gui cau hoi FAQ, quan ly/tai du lieu FAQ) va dinh tuyen toi AWS Lambda / backend service.
+- **AWS Lambda**: Xu ly logic backend serverless — tien xu ly cau hoi, tinh toan **TF-IDF**, thuc hien **scoring/ranking** cac cau hoi/doan FAQ va tinh **confidence score** de tra ve ket qua phu hop nhat ma **khong goi bat ky external LLM API nao**.
+- **Amazon S3**: Luu tru FAQ dataset goc/phien ban du lieu va du lieu chuan hoa.
+- **Amazon DynamoDB**: Luu danh sach cau hoi/cau tra loi FAQ, metadata, chi muc/vector TF-IDF va log truy van/diem tin cay (confidence score).
+- **AWS IAM (LabRole)**: Cap quyen thuc thi cho compute/Lambda truy cap S3, DynamoDB va CloudWatch Logs trong moi truong AWS Academy.
 
-## 2. End-to-End Architecture Flow
-1. **Document Ingestion**: Người dùng tải tài liệu học tập (PDF/TXT/DOCX) từ `frontend` qua `backend` API lên S3 (`raw-documents/`).
-2. **Indexing & Storage**: Service xử lý đọc tài liệu, chia nhỏ (chunking), tạo embedding và lưu metadata vào DynamoDB / vector store (`processed-chunks/`).
-3. **Question Answering (RAG)**: Người dùng gửi câu hỏi -> hệ thống tìm các đoạn văn bản liên quan nhất -> gửi prompt kèm ngữ cảnh tới LLM để trả về câu trả lời có trích dẫn nguồn.
+## 2. End-to-End Architecture Flow (FAQ + TF-IDF + Scoring/Ranking + Confidence Score)
+1. **FAQ Dataset & Indexing**: FAQ dataset duoc nap va chuan hoa luu tren **Amazon S3** va **Amazon DynamoDB**; he thong tinh toan vector/trong so **TF-IDF** cho cac muc FAQ (khong dung Embedding model hay external LLM API).
+2. **Query Processing & Ranking**: Nguoi dung gui cau hoi qua **Amazon API Gateway** -> **AWS Lambda** (hoac backend service) chuan hoa cau hoi, doi chieu bang **TF-IDF**, chay buoc **scoring/ranking** de xep hang cac ung vien FAQ va tinh **confidence score**.
+3. **Response Delivery**: He thong tra ve cau tra loi FAQ xep hang cao nhat kem **confidence score** (hoac fallback khi diem tin cay thap hon nguong) ma khong goi bat ky external LLM API nao.
 
-## 3. Resource Tagging Standard
-Tất cả tài nguyên AWS trong dự án đều áp dụng bộ Tag thống nhất:
-- `Project`: `Course-Document-QA-Chatbot`
-- `Owner`: `Bao-24110078`
-- `Environment`: `dev`
-- `Week`: `1`
-
-## 4. Lab Environment & SCP Notes
-- Ghi nhận môi trường AWS Academy (`voclabs`, region `us-east-1`) có áp dụng Service Control Policy (`p-32kt3y81`) hạn chế một số thao tác trực tiếp qua CLI; cần phối hợp tài nguyên/bucket có sẵn của lab hoặc thao tác theo hướng dẫn cụ thể của bài lab.
-```mermaid
+## 3. System Architecture Diagram
+``mermaid
 flowchart LR
-    User([Student / User]) --> FE[Frontend UI]
-    FE --> BE[Backend API\nLambda / EC2 in VPC]
+    User([Student / User]) --> FE[Frontend / Client]
+    FE -->|REST API| APIGW[Amazon API Gateway]
+    APIGW --> Lambda[AWS Lambda / Backend<br/>TF-IDF + Scoring/Ranking + Confidence Score]
 
     subgraph AWS_Cloud [AWS Cloud - us-east-1]
-        IAM[(IAM LabRole)] -. permissions .-> BE
-        BE -->|1. Upload / Read| S3[(Amazon S3\nraw-documents/\nprocessed-chunks/)]
-        BE -->|2. Metadata & History| DDB[(Amazon DynamoDB)]
-        BE -->|3. Embed & Generate QA| Bedrock[Amazon Bedrock / LLM]
+        IAM[(IAM LabRole)] -. permissions .-> Lambda
+        Lambda -->|1. Read FAQ Dataset| S3[(Amazon S3<br/>FAQ Dataset / Storage)]
+        Lambda -->|2. Query FAQ & Index| DDB[(Amazon DynamoDB<br/>FAQ & Metadata)]
     end
+`` 
+
+## 4. Resource Tagging Standard
+Tat ca tai nguyen AWS trong du an deu ap dung bo Tag thong nhat:
+- Project: Course-Document-QA-Chatbot`n- Owner: Bao-24110078`n- Environment: dev`n- Week: 1`n
+## 5. Lab Environment & SCP Notes
+- Ghi nhan phien lab hien tai (oclabs, region us-east-1) co ap dung Service Control Policy (p-32kt3y81) han che mot so thao tac truc tiep qua CLI (iam:GetRole, ec2:DescribeVpcs, s3:CreateBucket, s3:ListAllMyBuckets). Se kiem tra tren moi truong **Learner Lab** de xac nhan quyen dung/gan Tag cho S3, DynamoDB, Lambda va API Gateway.
