@@ -1,0 +1,99 @@
+
+[
+    {
+        "question": "How do I register for a course?",
+        "answer": "Students can register for courses through the student portal.",
+        "category": "Registration",
+        "source_reference": "Student Handbook - Section 1"
+    },
+    {
+        "question": "Where can I sign up for classes?",
+        "answer": "Students can sign up for classes through the student portal by selecting their desired courses.",
+        "category": "Registration",
+        "source_reference": "Student Handbook - Section 1"
+    },
+    {
+        "question": "I forgot my password and cannot log into my student account. How can I recover access?",
+        "answer": "If you forget your password and cannot log into your account, use the Forgot Password feature on the student login page to reset it.",
+        "category": "Account",
+        "source_reference": "IT Support Guide - Section 2"
+    },
+    {
+        "question": "When does the semester start?",
+        "answer": "The semester usually starts according to the academic calendar.",
+        "category": "Academic Calendar",
+        "source_reference": "Academic Calendar - 2026"
+    },
+    {
+        "question": "How can I pay my university tuition fees?",
+        "answer": "Students can pay tuition fees through the university payment portal.",
+        "category": "Tuition",
+        "source_reference": "Finance Guide - Section 3"
+    },
+    {
+        "question": "Where can I view my exam schedule?",
+        "answer": "Students can view their exam schedule on the student portal.",
+        "category": "Examination",
+        "source_reference": "Examination Guide - Section 1"
+    },
+    {
+        "question": "How do I register for an online course?",
+        "answer": "Students can register for online courses through the student portal.",
+        "category": "Registration",
+        "source_reference": "Student Handbook - Section 1"
+    },
+    {
+        "question": "Can I change my registered course?",
+        "answer": "Students can request a course change through the academic office.",
+        "category": "Registration",
+        "source_reference": "Student Handbook - Section 2"
+    },
+    {
+        "question": "When is the course registration deadline?",
+        "answer": "The registration deadline is announced in the academic calendar.",
+        "category": "Registration",
+        "source_reference": "Academic Calendar - 2026"
+    },
+    {
+        "question": "How can I check my tuition payment status?",
+        "answer": "Students can check tuition payment status through the university payment portal.",
+        "category": "Tuition",
+        "source_reference": "Finance Guide - Section 3"
+    },
+    {
+        "question": "What happens if I pay tuition late?",
+        "answer": "Late tuition payments may result in additional fees according to university policy.",
+        "category": "Tuition",
+        "source_reference": "Finance Guide - Section 4"
+    },
+    {
+        "question": "How can I change my current password while logged into my student account?",
+        "answer": "If you can still log into your account and want to change your current password, go to the account settings page.",
+        "category": "Account",
+        "source_reference": "IT Support Guide - Section 2"
+    },
+    {
+        "question": "What should I do if I forget my login password?",
+        "answer": "Use the password recovery feature on the student login page.",
+        "category": "Account",
+        "source_reference": "IT Support Guide - Section 2"
+    },
+    {
+        "question": "Where can I find the examination timetable?",
+        "answer": "The examination timetable is available on the student portal.",
+        "category": "Examination",
+        "source_reference": "Examination Guide - Section 1"
+    },
+    {
+        "question": "When will examination results be published?",
+        "answer": "Examination results are published according to the academic schedule.",
+        "category": "Examination",
+        "source_reference": "Examination Guide - Section 2"
+    },
+    {
+        "question": "Where can I find the university academic calendar?",
+        "answer": "The academic calendar is available on the university website and student portal.",
+        "category": "Academic Calendar",
+        "source_reference": "Academic Calendar - 2026"
+    }
+]

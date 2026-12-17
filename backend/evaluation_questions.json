@@ -1,0 +1,51 @@
+
+[
+    {
+        "question": "How can I enroll in a course?",
+        "expected_category": "Registration"
+    },
+    {
+        "question": "Where do I sign up for classes?",
+        "expected_category": "Registration"
+    },
+    {
+        "question": "I cannot remember my password",
+        "expected_category": "Account"
+    },
+    {
+        "question": "How do I recover my student login?",
+        "expected_category": "Account"
+    },
+    {
+        "question": "I want to update my account password",
+        "expected_category": "Account"
+    },
+    {
+        "question": "When will the new semester begin?",
+        "expected_category": "Academic Calendar"
+    },
+    {
+        "question": "Where can I see the academic calendar?",
+        "expected_category": "Academic Calendar"
+    },
+    {
+        "question": "How much tuition do I need to pay?",
+        "expected_category": "Tuition"
+    },
+    {
+        "question": "Where can I pay my university fees?",
+        "expected_category": "Tuition"
+    },
+    {
+        "question": "Where can I check my exam timetable?",
+        "expected_category": "Examination"
+    },
+    {
+        "question": "What is the weather like today?",
+        "expected_category": "OUT_OF_DOMAIN"
+    },
+    {
+        "question": "Tell me about football",
+        "expected_category": "OUT_OF_DOMAIN"
+    }
+]

@@ -1,2 +1,2 @@
 pypdf
-scikit-learn
+boto3
