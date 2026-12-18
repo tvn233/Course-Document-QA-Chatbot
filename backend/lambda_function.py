@@ -1,6 +1,9 @@
 
 import json
 import os
+import uuid
+from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import boto3
@@ -16,19 +19,22 @@ MAX_QUESTION_LENGTH = 500
 
 FAQ_BUCKET = os.environ.get("FAQ_BUCKET")
 FAQ_KEY = os.environ.get("FAQ_KEY", "faq.json")
+DYNAMODB_TABLE = os.environ.get("DYNAMODB_TABLE")
 
 search_engine = None
+dynamodb_table = None
 
 
 def load_faq_data():
     """
     Load FAQ data from Amazon S3.
-    If FAQ_BUCKET is not configured, load local faq.json
-    for development and testing.
+    If FAQ_BUCKET is not configured, load local faq.json.
     """
 
     if FAQ_BUCKET:
         s3 = boto3.client("s3")
+
+        print(f"Loading FAQ from S3: {FAQ_BUCKET}/{FAQ_KEY}")
 
         response = s3.get_object(
             Bucket=FAQ_BUCKET,
@@ -45,7 +51,6 @@ def load_faq_data():
 
 
 def get_search_engine():
-
     global search_engine
 
     if search_engine is None:
@@ -57,6 +62,58 @@ def get_search_engine():
         )
 
     return search_engine
+
+
+def get_dynamodb_table():
+    """
+    Get the DynamoDB table resource.
+    """
+
+    global dynamodb_table
+
+    if not DYNAMODB_TABLE:
+        return None
+
+    if dynamodb_table is None:
+        dynamodb = boto3.resource("dynamodb")
+        dynamodb_table = dynamodb.Table(DYNAMODB_TABLE)
+
+    return dynamodb_table
+
+
+def save_question_log(question, result):
+    """
+    Save question and search result to DynamoDB.
+    Logging errors do not interrupt chatbot responses.
+    """
+
+    try:
+        table = get_dynamodb_table()
+
+        if table is None:
+            print(
+                "DynamoDB logging skipped: "
+                "DYNAMODB_TABLE is not configured."
+            )
+            return
+
+        item = {
+            "request_id": str(uuid.uuid4()),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "question": question,
+            "status": result.get("status", "unknown"),
+            "confidence": Decimal(
+                str(result.get("confidence", 0))
+            )
+        }
+
+        table.put_item(Item=item)
+
+        print(f"Question log saved: {item['request_id']}")
+
+    except Exception as error:
+        print(f"DynamoDB logging error: {str(error)}")
+
 
 def response(status_code, body):
     """
@@ -73,6 +130,7 @@ def response(status_code, body):
         },
         "body": json.dumps(body, ensure_ascii=False)
     }
+
 
 def lambda_handler(event, context):
     """
@@ -118,6 +176,8 @@ def lambda_handler(event, context):
 
         engine = get_search_engine()
         result = engine.search(question)
+
+        save_question_log(question, result)
 
         return response(200, result)
 
