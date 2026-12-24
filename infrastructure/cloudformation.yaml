@@ -1,0 +1,25 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template for Course Document QA Chatbot monitoring
+
+Resources:
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: course-document-qa-chatbot-errors-iac
+      AlarmDescription: >
+        Triggers when the course-document-qa-chatbot Lambda function
+        has one or more errors within a 5-minute period.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: course-document-qa-chatbot
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      ActionsEnabled: false
