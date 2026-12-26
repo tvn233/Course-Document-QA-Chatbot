@@ -9,3 +9,7 @@ venv/
 Thumbs.db
 documents/*
 !documents/.gitkeep
+
+lambda_package/
+lambda_function.zip
+tests/test_questions_backup.csv
