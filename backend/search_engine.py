@@ -20,10 +20,84 @@ ENGLISH_STOP_WORDS = {
     "he", "she", "it", "my", "your", "our",
     "their", "this", "that", "these", "those"
 }
+PHRASE_ALIASES = [
+    ("signing up", "register"),
+    ("sign up", "register"),
+    ("signing in", "login"),
+    ("sign in", "login"),
+    ("logged into", "login"),
+    ("log into", "login"),
+    ("log in", "login"),
+    ("academic schedule", "academic calendar"),
+    ("school year", "academic calendar"),
+    ("important dates", "academic calendar"),
+    ("examination dates", "exam schedule"),
+    ("exam dates", "exam schedule"),
+    ("test schedules", "exam schedule"),
+    ("test schedule", "exam schedule"),
+]
+WORD_ALIASES = {
+    "enroll": "register",
+    "enrolling": "register",
+    "enrollment": "register",
+    "joining": "register",
+    "join": "register",
+    "select": "register",
+    "selecting": "register",
+    "selection": "register",
 
+    "classes": "course",
+    "class": "course",
+    "subjects": "course",
+    "subject": "course",
+    "courses": "course",
+
+    "examination": "exam",
+    "examinations": "exam",
+    "exams": "exam",
+    "tests": "exam",
+    "test": "exam",
+
+    "timetable": "schedule",
+
+    "fees": "tuition",
+    "fee": "tuition",
+
+    "payments": "pay",
+    "payment": "pay",
+    "paying": "pay",
+    "settle": "pay",
+}
+DOMAIN_TERMS = {
+    "register",
+    "course",
+    "student",
+    "account",
+    "password",
+    "login",
+    "tuition",
+    "pay",
+    "exam",
+    "schedule",
+    "calendar",
+    "academic",
+    "semester",
+    "portal",
+}
 
 def tokenize(text):
-    words = re.findall(r"(?u)\b\w\w+\b", text.lower())
+    text = text.lower()
+
+    for original, replacement in PHRASE_ALIASES:
+        pattern = r"\b" + re.escape(original) + r"\b"
+        text = re.sub(pattern, replacement, text)
+
+    words = re.findall(r"(?u)\b\w\w+\b", text)
+
+    words = [
+        WORD_ALIASES.get(word, word)
+        for word in words
+    ]
 
     words = [
         word for word in words
@@ -36,7 +110,6 @@ def tokenize(text):
     ]
 
     return words + bigrams
-
 
 class FAQSearchEngine:
 
@@ -164,16 +237,23 @@ class FAQSearchEngine:
             })
 
         confidence = top_results[0]["score"]
-
-        if confidence < self.threshold:
+        has_domain_term = any(
+            token in DOMAIN_TERMS
+            for token in question_tokens
+        )
+        if not has_domain_term or confidence < self.threshold:
             return {
                 "status": "rejected",
                 "message": "Sorry, I could not find a sufficiently relevant answer.",
                 "confidence": confidence,
                 "threshold": self.threshold,
+                "rejection_reason": (
+                    "out_of_domain"
+                    if not has_domain_term
+                    else "low_confidence"
+                ),
                 "top_results": top_results
             }
-
         best_result = top_results[0]
 
         return {

@@ -1,0 +1,101 @@
+﻿question,expected_status,expected_category
+"How do I register for a course?",success,Registration
+"Where can I sign up for classes?",success,Registration
+"I forgot my password and cannot log into my student account. How can I recover access?",success,Account
+"When does the semester start?",success,Academic Calendar
+"How can I pay my university tuition fees?",success,Tuition
+"Where can I view my exam schedule?",success,Examination
+"How do I register for an online course?",success,Registration
+"Can I change my registered course?",success,Registration
+"When is the course registration deadline?",success,Registration
+"How can I check my tuition payment status?",success,Tuition
+"What happens if I pay tuition late?",success,Tuition
+"How can I change my current password while logged into my student account?",success,Account
+"What should I do if I forget my login password?",success,Account
+"Where can I find the examination timetable?",success,Examination
+"When will examination results be published?",success,Examination
+"Where can I find the university academic calendar?",success,Academic Calendar
+"What is the weather today?",rejected,
+"Who won the football match?",rejected,
+"How do I cook fried rice?",rejected,
+"What is the capital of Japan?",rejected,
+"How can I enroll in a university course?",success,Registration
+"What is the process for joining a class?",success,Registration
+"Where can students enroll in subjects?",success,Registration
+"How do I add a subject to my semester?",success,Registration
+"Can you explain the course enrollment process?",success,Registration
+"How do students sign up for a new subject?",success,Registration
+"Where is the course enrollment portal?",success,Registration
+"What steps should I follow to register for classes?",success,Registration
+"Is online subject registration available?",success,Registration
+"How do I enroll in classes through the student system?",success,Registration
+"Can students modify their course selection?",success,Registration
+"How can I update my registered subjects?",success,Registration
+"When does enrollment for courses close?",success,Registration
+"What is the final date for course registration?",success,Registration
+"How can I know the registration closing date?",success,Registration
+"Can I register for another course after choosing my subjects?",success,Registration
+"How do I access my student account again?",success,Account
+"What can I do when I cannot remember my password?",success,Account
+"How can I reset the password for my account?",success,Account
+"I am unable to sign in to the student portal. What should I do?",success,Account
+"How do I recover my student login credentials?",success,Account
+"Where can I change my account password?",success,Account
+"What should I do if my student account password is lost?",success,Account
+"How can I update my login password?",success,Account
+"I cannot access my university account because of a forgotten password.",success,Account
+"How do I regain access to my student portal?",success,Account
+"Where can I pay my university fees?",success,Tuition
+"What payment methods are available for tuition?",success,Tuition
+"How do I settle my semester tuition?",success,Tuition
+"How can I verify that my tuition has been paid?",success,Tuition
+"Where can I see my outstanding tuition balance?",success,Tuition
+"How do I check whether the university received my payment?",success,Tuition
+"What should I do if my tuition payment is overdue?",success,Tuition
+"Can I find my tuition payment information online?",success,Tuition
+"How can I pay the fees for this semester?",success,Tuition
+"Where is the tuition payment information?",success,Tuition
+"How do I check the date of my examination?",success,Examination
+"Where can I see my upcoming exams?",success,Examination
+"How can I access the exam timetable?",success,Examination
+"When will the university announce exam results?",success,Examination
+"Where are examination schedules published?",success,Examination
+"How do I know when my final exam takes place?",success,Examination
+"Can I check my examination dates online?",success,Examination
+"Where can students check their test schedules?",success,Examination
+"When are exam scores made available?",success,Examination
+"How can I find out my examination results?",success,Examination
+"When will the new academic semester begin?",success,Academic Calendar
+"Where can I check the semester starting date?",success,Academic Calendar
+"How do I access the university's academic schedule?",success,Academic Calendar
+"Where is the academic calendar published?",success,Academic Calendar
+"When does the university semester officially start?",success,Academic Calendar
+"How can I see important dates in the school year?",success,Academic Calendar
+"Where can I find the semester calendar?",success,Academic Calendar
+"How do I know the university's academic timeline?",success,Academic Calendar
+"Can students view the academic schedule online?",success,Academic Calendar
+"What are the important dates for this academic year?",success,Academic Calendar
+"Tell me the latest stock market prices.",rejected,
+"Who is the president of the United States?",rejected,
+"How can I bake a chocolate cake?",rejected,
+"What is the population of Tokyo?",rejected,
+"Give me today's lottery results.",rejected,
+"How do I repair a broken bicycle?",rejected,
+"What are the best movies this year?",rejected,
+"Can you translate this sentence into French?",rejected,
+"How far is the Moon from Earth?",rejected,
+"What is the current price of Bitcoin?",rejected,
+"Recommend a good gaming laptop.",rejected,
+"How can I grow tomatoes at home?",rejected,
+"What is the formula for calculating acceleration?",rejected,
+"Who won the last World Cup?",rejected,
+"Tell me a joke about cats.",rejected,
+"How do I create a website using React?",rejected,
+"What is the weather forecast for tomorrow?",rejected,
+"Can you explain how photosynthesis works?",rejected,
+"Where should I travel during summer vacation?",rejected,
+"How do I train a dog to sit?",rejected
+"How can I apply for course enrollment?",success,Registration
+"What is the procedure for selecting university subjects?",success,Registration
+"Can I enroll in multiple courses in one semester?",success,Registration
+"Where do I submit my course registration request?",success,Registration
