@@ -9,3 +9,12 @@ venv/
 Thumbs.db
 documents/*
 !documents/.gitkeep
+
+# Temporary FAQ verification files
+/backend/faq_500_preview.json
+/backend/faq_backup_16.json
+/backend/faq_s3_verify.json
+
+# Lambda deployment package
+/lambda_function.zip
+/lambda_package/
