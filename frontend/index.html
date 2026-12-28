@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Course Document Question and Answer Chatbot">
+    <title>Course Document Q&A Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="chat-container">
+        <header class="chat-header">
+            <h1>Course Document Q&A Chatbot</h1>
+            <p>Ask questions about courses, registration and student services.</p>
+        </header>
+
+        <section class="chat-content" aria-live="polite">
+            <div id="welcome-message" class="message bot-message">
+                Hello! How can I help you today?
+            </div>
+
+            <div id="loading" class="loading hidden">
+                Searching for an answer...
+            </div>
+
+            <div id="result" class="result hidden">
+                <h2>Answer</h2>
+                <p id="answer"></p>
+
+                <div class="result-details">
+                    <p><strong>Category:</strong> <span id="category"></span></p>
+                    <p><strong>Source:</strong> <span id="source"></span></p>
+                    <p><strong>Confidence:</strong> <span id="confidence"></span></p>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+            <div id="top-results" class="top-results hidden">
+                <h2>Related FAQ Results</h2>
+                <div id="top-results-list"></div>
+            </div>
+        </section>
+
+        <form id="question-form" class="question-form">
+            <label for="question-input">Your question</label>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Enter your question..."
+                    maxlength="500"
+                    required
+                >
+                <button type="submit" id="send-button">Send</button>
+            </div>
+        </form>
+
+        <footer class="chat-footer">
+            <p>Powered by AWS Lambda and TF-IDF Search Engine</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
