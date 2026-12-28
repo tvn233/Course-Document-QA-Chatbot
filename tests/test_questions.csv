@@ -1,0 +1,21 @@
+﻿question,expected_status,expected_category
+"How do I register for a course?",success,Registration
+"Where can I sign up for classes?",success,Registration
+"I forgot my password and cannot log into my student account. How can I recover access?",success,Account
+"When does the semester start?",success,Academic Calendar
+"How can I pay my university tuition fees?",success,Tuition
+"Where can I view my exam schedule?",success,Examination
+"How do I register for an online course?",success,Registration
+"Can I change my registered course?",success,Registration
+"When is the course registration deadline?",success,Registration
+"How can I check my tuition payment status?",success,Tuition
+"What happens if I pay tuition late?",success,Tuition
+"How can I change my current password while logged into my student account?",success,Account
+"What should I do if I forget my login password?",success,Account
+"Where can I find the examination timetable?",success,Examination
+"When will examination results be published?",success,Examination
+"Where can I find the university academic calendar?",success,Academic Calendar
+"What is the weather today?",rejected,
+"Who won the football match?",rejected,
+"How do I cook fried rice?",rejected,
+"What is the capital of Japan?",rejected,
